@@ -1,5 +1,25 @@
 # SlowDNs_HC29N
 
+## Instalación rápida
+
+Ejecuta estos comandos como **root** en un VPS **Debian/Ubuntu x86_64 con systemd**. Antes de conectar, configura la delegación DNS y permite **UDP 53** en el firewall del VPS y del proveedor, como se explica más abajo.
+
+```bash
+apt-get update
+apt-get install -y ca-certificates curl tar iproute2 iptables
+
+install -d -m 700 /root/slowdns
+cd /root/slowdns
+
+curl -fL --retry 3 -o slowdns-linux-amd64.tar.gz https://raw.githubusercontent.com/Camila-ssh/SlowDNs_HC29N/main/slowdns-linux-amd64.tar.gz
+
+tar -xzf slowdns-linux-amd64.tar.gz slowdns install.sh
+chmod 755 slowdns
+chmod 700 install.sh
+
+bash /root/slowdns/install.sh install
+```
+
 Servidor SlowDNS para HTTP Custom, distribuido como un paquete para **Linux x86_64 (AMD64)**. Incluye el ejecutable `slowdns`, el instalador `install.sh` y documentación.
 
 El instalador configura el servicio `slowdns.service`, genera las claves del servidor y permite enviar las conexiones al servicio SSH u otro destino configurado.
@@ -28,42 +48,7 @@ En proveedores que completan el dominio automáticamente, los nombres pueden int
 
 En este ejemplo, el dominio que debes introducir en el instalador y en HTTP Custom es **`dns.example.com`**. Espera a que los registros DNS se propaguen antes de probar la conexión.
 
-## Instalación
-
-Inicia sesión como root en el VPS. Si usas una cuenta con sudo:
-
-```bash
-sudo -i
-```
-
-Comprueba la arquitectura:
-
-```bash
-uname -m
-```
-
-Para este paquete debe mostrar `x86_64`.
-
-En Debian o Ubuntu, puedes instalar las herramientas necesarias con:
-
-```bash
-apt-get update
-apt-get install -y ca-certificates curl tar iproute2 iptables
-```
-
-Este comando de dependencias corresponde a Debian/Ubuntu; no implica que el paquete se haya probado en todas sus versiones. El instalador también contempla reglas de red con `iptables`/`ip6tables` y requiere esas herramientas cuando dichas reglas están configuradas.
-
-Para una instalación nueva, descarga y extrae el paquete:
-
-```bash
-install -d -m 700 /root/slowdns
-cd /root/slowdns
-curl -fL --retry 3 -o slowdns-linux-amd64.tar.gz https://raw.githubusercontent.com/Camila-ssh/SlowDNs_HC29N/main/slowdns-linux-amd64.tar.gz
-tar -xzf slowdns-linux-amd64.tar.gz slowdns install.sh
-chmod 755 slowdns
-chmod 700 install.sh
-bash /root/slowdns/install.sh install
-```
+## Configuración durante la instalación
 
 El instalador solicita estos datos. Pulsa Enter para aceptar los valores predeterminados:
 
